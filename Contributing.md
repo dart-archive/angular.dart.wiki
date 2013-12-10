@@ -5,3 +5,7 @@
 > 
 >For individuals (a simple click-through form): http://code.google.com/legal/individual-cla-v1.0.html
 > For corporations (print, sign and scan+email, fax or mail): http://code.google.com/legal/corporate-cla-v1.0.html
+
+# Guidelines
+
+See [CONTRIBUTING.md](https://github.com/angular/angular.js/blob/master/CONTRIBUTING.md) for guidelines.
