@@ -1,4 +1,4 @@
-# Profiling AngularDart Applications with Web Tracing Framework
+# Profiling AngularDart Applications with Web Tracing Framework / Dart Observatory
 
 AngularDart is a framework for building Web-Applications. The job of the framework is to handle common repetitive tasks and abstract away the drudgery of building against the low level API. As such it is a black box to most applications. When performance problems arise, there needs to be a way to understand what the framework is doing.
 
