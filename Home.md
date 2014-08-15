@@ -4,4 +4,4 @@ Welcome to the angular.dart wiki!
 
 * [[running-tests]]
 * [[contributing]]
-* [[Profiling AngularDart Applications with Web-Tracing-Framework]]
+* [[Profiling AngularDart Applications]]
