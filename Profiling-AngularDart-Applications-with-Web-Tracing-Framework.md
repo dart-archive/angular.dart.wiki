@@ -1,0 +1,14 @@
+# Profiling AngularDart Applications with Web Tracing Framework
+
+AngularDart is a framework for building Web-Applications. The job of the framework is to handle common repetitive tasks and abstract away the drudgery of building against the low level API. As such it is a black box to most applications. When performance problems arise, there needs to be a way to understand what the framework is doing.
+
+## Web Tracing Framework
+
+[Web Tracing Framework](http://google.github.io/tracing-framework/) is an independent project for Rich instrumenting, analyzing, and visualizing any applications web apps. You can install the WTF plugin for [Chrome](https://chrome.google.com/webstore/detail/web-tracing-framework/gmdhhnlkjmknaopofnadmoamhmnlicme) and [FireFox](https://tracing-framework.appspot.com/CURRENT/web-tracing-framework.xpi).
+
+
+## Instrumentation
+
+AngularDart lifecycle has been pre-instrumented using scopes and ranges. Both scopes and ranges show as a duration with a given start and end. Scopes are strictly nested (think stack traces, method calling each other), whereas ranges are not strictly nested (think asynchronous operations such as http.) 
+
+AngularDart auto detects the presence of WTF and enables the instrumentation. This works in Dartium, Dart2js, developer and minified mode. If WTF is not present then the Scopes are map to Dart Observatory [UserTag](https://api.dartlang.org/apidocs/channels/stable/dartdoc-viewer/dart-profiler.UserTag)s which allows them to be visualized in [Dart Observatory](https://www.dartlang.org/tools/observatory/).
