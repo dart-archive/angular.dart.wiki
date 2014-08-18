@@ -24,4 +24,4 @@ Above is an example of the kind of insight which can be gained using WTF. To bet
 
 ## Instrumenting your Application
 
-You can also use instrument your application code with the same [API](https://github.com/angular/angular.dart/blob/master/lib/wtf.dart).
+You can also use instrument your application code with the same [API](https://github.com/angular/angular.dart/blob/master/lib/tracing.dart).
