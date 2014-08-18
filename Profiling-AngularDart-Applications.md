@@ -4,7 +4,7 @@ AngularDart is a framework for building Web-Applications. The job of the framewo
 
 ## Web Tracing Framework
 
-[Web Tracing Framework](http://google.github.io/tracing-framework/) is an independent project for Rich instrumenting, analyzing, and visualizing any applications web apps. You can install the WTF plugin for [Chrome](https://chrome.google.com/webstore/detail/web-tracing-framework/gmdhhnlkjmknaopofnadmoamhmnlicme) and [FireFox](https://tracing-framework.appspot.com/CURRENT/web-tracing-framework.xpi). Enabling WTF will negatively impact the performance of the AngularDart application and will skew the results. Keep this in mind.
+[Web Tracing Framework](http://google.github.io/tracing-framework/) is an independent project for Rich instrumenting, analyzing, and visualizing any applications web apps. You can install the WTF plugin for [Chrome](https://chrome.google.com/webstore/detail/web-tracing-framework/gmdhhnlkjmknaopofnadmoamhmnlicme) and [FireFox](https://tracing-framework.appspot.com/CURRENT/web-tracing-framework.xpi). Enabling WTF will negatively impact the performance of the AngularDart application and will skew the results. Keep this in mind when using it.
 
 ## Dart Observatory
 
@@ -15,9 +15,13 @@ AngularDart is a framework for building Web-Applications. The job of the framewo
 
 AngularDart lifecycle has been pre-instrumented using scopes and ranges. Both scopes and ranges show as a duration with a given start and end. Scopes are strictly nested (think stack traces, method calling each other), whereas ranges are not strictly nested (think asynchronous operations such as http.) 
 
-AngularDart auto detects the presence of WTF and enables the instrumentation. This works in Dartium, Dart2js, developer and minified mode. If WTF is not present then the Scopes are map to Dart Observatory [UserTag](https://api.dartlang.org/apidocs/channels/stable/dartdoc-viewer/dart-profiler.UserTag)s which allows them to be visualized in [Dart Observatory](https://www.dartlang.org/tools/observatory/).
-
-You can also use instrument your application code with the same [API](https://github.com/angular/angular.dart/blob/master/lib/wtf.dart).
+AngularDart auto detects the presence of WTF and enables the instrumentation. This works in Dartium, Dart2js, developer and minified mode. If WTF is not present then the Scopes are maped to Dart [UserTag](https://api.dartlang.org/apidocs/channels/stable/dartdoc-viewer/dart-profiler.UserTag)s which allows them to be visualized in [Dart Observatory](https://www.dartlang.org/tools/observatory/).
 
 ## Overview
 
+![WTF Screenshot](wtf-screenshot.png)
+Above is an example of the kind of insight which can be gained using WTF. 
+
+## Instrumenting your Application
+
+You can also use instrument your application code with the same [API](https://github.com/angular/angular.dart/blob/master/lib/wtf.dart).
