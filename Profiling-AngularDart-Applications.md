@@ -20,7 +20,7 @@ AngularDart auto detects the presence of WTF and enables the instrumentation. Th
 ## Overview
 
 ![WTF Screenshot](wtf-screenshot.png)
-Above is an example of the kind of insight which can be gained using WTF. 
+Above is an example of the kind of insight which can be gained using WTF. To better understand the scopes see [ng_tracing.dart](https://github.com/angular/angular.dart/blob/master/lib/ng_tracing.dart).
 
 ## Instrumenting your Application
 
