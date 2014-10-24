@@ -8,4 +8,4 @@
 
 # Guidelines
 
-See [CONTRIBUTING.md](https://github.com/angular/angular.js/blob/master/CONTRIBUTING.md) for guidelines.
+See [CONTRIBUTING.md](https://github.com/angular/angular.dart/blob/master/CONTRIBUTING.md) for guidelines.
