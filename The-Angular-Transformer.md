@@ -77,7 +77,7 @@ All the previous transformers output static structures into `*_static_*.dart` fi
 
 # Common runtime issues caused by transformers
 
--  `Missing getter: (o) => o.foo`. This means the expression extraction did not do its job correctly. Verify the getter is present/missing from `*_static_expressions.dart`. Run `pub build` and look for `Unable to find *.html` messages. Debug `lib/tools/transformer/expression_generator.dart`. Known issues: #1620, #1623
+-  `Missing getter: (o) => o.foo`. This means the expression extraction did not do its job correctly. Verify the getter is present/missing from `*_static_expressions.dart`. Run `pub build` and look for `Unable to find *.html` messages. Debug `lib/tools/transformer/expression_generator.dart`. Known issues: #1592, #1620, #1623
 
 # Debugging transformers
 
