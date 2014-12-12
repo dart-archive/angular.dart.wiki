@@ -53,7 +53,7 @@ A relative url in the templateUrl field of a `@Component` annotation, poses a qu
 
 Angular ships with an interpreter that evaluates your template expressions. There is no `eval` in dart, so the interpreter needs to have closures to call for performing field gets and sets. For example, if you have `<div>{{c = a.b}}</div>` in your template, the transformer will generate maps of getters like `"a": (o) => o.a` and setters like `"c": (o, v) => o.c = v`. This allows the interpreter to perform what amounts to `eval("c = a.b")`.
 
-The output of this transformer is in `<your_file>_static_expressions.dart`. Inspect that file if you see `Missing getter: (o) => o.foo` errors.
+The output of this transformer is in `<your_file>_static_expressions.dart`.
 
 ## Extract metadata
 
@@ -74,3 +74,11 @@ The output of this transformer is in `<your_file>_static_metadata.dart`.
 ## Transform your application
 
 All the previous transformers output static structures into `*_static_*.dart` files. This final step hooks the static structures into your angular application. Because transformers cannot operate on libraries (like angular), it transforms the point in your application code where you call into the `applicationFactory` and replaces it with a `staticApplicationFactory` that has all the static structures generated.
+
+# Common runtime issues caused by transformers
+
+-  `Missing getter: (o) => o.foo`. This means the expression extraction did not do its job correctly. Verify the getter is present/missing from `*_static_expressions.dart`. Run `pub build` and look for `Unable to find *.html` messages. Debug `lib/tools/transformer/expression_generator.dart`. Known issues: #1620, #1623
+
+# Debugging transformers
+
+Currently (late 2014) pub does not support interactive debugging of transformers. Add plenty of print statements. 
