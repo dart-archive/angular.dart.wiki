@@ -65,3 +65,4 @@ Since the CSS shim requires the precompilation of the template and the CSS:
 
 * Dynamically-created DOM will not be shimmed.
 * The content included using ngInclude will not be shimmed. 
+* CSS shimming works only for components that have simple element selectors (e.g., "simple-tag").
