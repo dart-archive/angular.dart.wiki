@@ -78,7 +78,14 @@ All the previous transformers output static structures into `*_static_*.dart` fi
 # Common runtime issues caused by transformers
 
 `Missing getter: (o) => o.foo`.
-This means the expression extraction did not do its job correctly. Verify the getter is present/missing from `*_static_expressions.dart`. Run `pub build` and look for `Unable to find *.html` messages. Debug `lib/tools/transformer/expression_generator.dart`. Known issues: #1592, #1620, #1623.
+This means the expression extraction did not do its job correctly. Verify the getter is present/missing from `*_static_expressions.dart`. Run `pub build` and look for `Unable to find *.html` messages. Debug `lib/tools/transformer/expression_generator.dart`. Known issues: #1592.
+
+For example if in web/main.dart we have:
+```
+@Component(
+  templateUrl: 'myTemplate.html'
+```
+The transformer will look for `myTemplate.html` at the root of the library, while `pub serve` will serve it from `web`. If you replace it with `web/myTemplate.html`, the transformer will find it, but `pub serve` will not serve it. PR #1652 will fix this issue.
 
 Workarounds include:
 - Using packages relative urls - `templateUrl: 'packages/my_package/path_to_template'` (omitting lib).  
