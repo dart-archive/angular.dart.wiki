@@ -8,7 +8,7 @@
 
 ## What url is fetched
 1. `path/more_path/foo.html`
-2. `packages/pkg/path/more_path/foo.html`
+2. `/packages/pkg/path/more_path/foo.html`
 
 ## Urls are considered relative
 1. if they start with `/`
