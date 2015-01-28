@@ -48,8 +48,8 @@ You can disable the shim completely by overriding the PlatformJsBasedShim and De
 ```
 class NoShim implements DefaultPlatformShim {
   bool get shimRequired => true;
-  String shimCss(String css, { String selector, String cssUrl }) => css;
-  void shimShadowDom(dom.Element root, String selector) {}
+  String shimCss(css, { selector, cssUrl }) => css;
+  void shimShadowDom(root, selector) {}
 }
     
 main() {
