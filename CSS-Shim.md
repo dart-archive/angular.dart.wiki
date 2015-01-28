@@ -46,7 +46,7 @@ When the shim is not powerful enough, you can fall back on the `polyfill-next-se
 You can disable the shim completely by overriding the PlatformJsBasedShim and DefaultPlatformShim bindings globally.
 
 ```
-class NoShim implements WebPlatformShim {
+class NoShim implements DefaultPlatformShim {
   bool get shimRequired => true;
   String shimCss(String css, { String selector, String cssUrl }) => css;
   void shimShadowDom(dom.Element root, String selector) {}
@@ -54,7 +54,6 @@ class NoShim implements WebPlatformShim {
     
 main() {
   //....
-  module.bind(PlatformJsBasedShim, toImplementation: NoShim);
   module.bind(DefaultPlatformShim, toImplementation: NoShim);
 }
 ```
