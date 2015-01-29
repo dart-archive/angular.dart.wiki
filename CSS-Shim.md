@@ -46,15 +46,24 @@ When the shim is not powerful enough, you can fall back on the `polyfill-next-se
 You can disable the shim completely by overriding the PlatformJsBasedShim and DefaultPlatformShim bindings globally.
 
 ```
-class NoShim implements DefaultPlatformShim {
+@Injectable()
+class DefaultPlatformNoShim implements DefaultPlatformShim {
   bool get shimRequired => true;
-  String shimCss(css, { selector, cssUrl }) => css;
-  void shimShadowDom(root, selector) {}
+  String shimCss(String css, {String selector, String cssUrl}) => css;
+  void shimShadowDom(Element root, String selector) {}
+}
+
+@Injectable()
+class PlatformJsBasedNoShim implements PlatformJsBasedShim {
+  bool get shimRequired => true;
+  String shimCss(String css, {String selector, String cssUrl}) => css;
+  void shimShadowDom(Element root, String selector) {}
 }
     
 main() {
   //....
-  module.bind(DefaultPlatformShim, toImplementation: NoShim);
+  module.bind(PlatformJsBasedShim, toImplementation: PlatformJsBasedNoShim);
+  module.bind(DefaultPlatformShim, toImplementation: DefaultPlatformNoShim);
 }
 ```
 
