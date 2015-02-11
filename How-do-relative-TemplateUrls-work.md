@@ -10,7 +10,7 @@
 1. `path/more_path/foo.html`
 2. `/packages/pkg/path/more_path/foo.html`
 
-## Urls are considered relative
+## Urls are considered absolute
 1. if they start with `/`
 2. if they start with `package` 
 
